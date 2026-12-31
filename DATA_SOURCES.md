@@ -26,7 +26,9 @@
 
 **来源网站与论文。** 本项目使用上述 GEO 记录中的处理后数据。直接使用 Allen Institute 网站内容时，请另行遵守其[使用条款](https://alleninstitute.org/legal/terms-of-use)与[引用政策](https://alleninstitute.org/legal/citation-policy)。其网站条款对商业再分发另有要求。Wang 等的[论文页面](https://www.aging-us.com/article/204778/text)注明文章采用 CC BY 3.0。论文的许可不自动覆盖数据库、衍生成果或代码。
 
-**应用代码与项目派生结果。** 目前未指定开源软件许可证，也未对预测结果、图件或截图另授统一的数据许可证。请按适用的权利和已有授权使用。超出这些范围的再利用、再分发或商业使用，需另行核实授权。相关说明见 [GitHub 的许可说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)。
+**应用代码。** 本项目自有的 Python、JavaScript、CSS、HTML 模板、测试和构建脚本适用 [MIT 许可证](LICENSE)。第三方依赖各自遵循其许可证。再分发软件或其重要部分（包括嵌入 HTML 的软件）时，请附上版权与许可声明。
+
+**数据与图件。** `immunostate/replay/` 中的逐例网格、误差、汇总和 SVG，`immunostate/web/architecture.svg` 及 `docs/replay.png` 等图片不在上述 MIT 授权范围内。项目未对这些材料另授统一的数据许可证。使用、转发或商业利用数据与图件时，请核实上游及其他相关权利。导出的 HTML 和 Pages 静态站点也包含这些数据，适用相同的范围区分。
 
 引用本演示时，请注明 ImmunoSTATE、所用提交版本、相应的 GEO 登录号与原论文，并说明展示的是项目的预计算预测和派生分布。
 
