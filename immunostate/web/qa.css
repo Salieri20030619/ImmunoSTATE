@@ -1,0 +1,22 @@
+#qa[hidden]{display:none!important}
+#qa{--ink:#102e43;--green:#006b65;display:flex;flex-direction:column;position:fixed;right:0;top:0;width:min(395px,100vw);height:100dvh;padding:19px;gap:12px;background:#fff;border-left:1px solid #d2e2e6;z-index:40;font:15px/1.58 "Microsoft YaHei",Arial,sans-serif;color:var(--ink);overflow:auto}
+#qa *{box-sizing:border-box}#qa header{display:flex;align-items:center;justify-content:space-between}#qa header b{font-size:22px}#qa small{font-size:13px;color:#4b6375;display:block}
+#qa button,#demo #toggleQA{font:inherit;border:1px solid #cce2e4;border-radius:8px;padding:6px 10px;background:#fff;color:var(--green,#006b65);cursor:pointer}
+#qa button:hover{background:#e7f4f1}
+#qa button:disabled{opacity:.6;cursor:wait}#qa #collapseQA{font-size:24px;line-height:1.1;padding:5px 10px}
+#qaWhere{font-weight:700;color:var(--green);font-size:14px}
+#qa .qs{display:grid;grid-template-columns:1fr 1fr;gap:6px}#qa .qs button{font-size:14px;padding:6px}
+#qaLog{overflow:auto;flex:1 0 130px;padding:0 4px}
+#qaLog article{margin:8px 0;padding:12px 14px;background:#f1f6f9;border-radius:11px;white-space:pre-line;overflow-wrap:anywhere;font-size:14px}
+#qaLog .query{background:#dff3ed;margin-left:24px}#qaLog .warning{background:#fff2df}
+#qaLog b{display:block;margin-bottom:5px}#qaInput{resize:none;padding:10px;width:100%;font:inherit;color:var(--ink);border:1px solid #a9c4cd;border-radius:8px}
+#qa .qaRow{display:flex;gap:10px;margin-top:5px}#qa #qaGo{flex:1}
+#qa #qaGo,#demo #toggleQA{background:#006f68;color:white;font-weight:bold}
+#demo .qaControls{margin-left:auto;display:flex;align-items:center;gap:10px}
+#demo #toggleQA{font-size:14px;white-space:nowrap}
+#demo .qaControls .status{white-space:nowrap}
+@media(min-width:1350px){body.qaOpen #demo{margin-right:395px}body.qaOpen #demo .grid{grid-template-columns:minmax(0,1fr) 333px}body.qaOpen #demo .top{gap:12px}body.qaOpen #demo .top button{font-size:13px}body.qaOpen #demo .pages{gap:12px}body.qaOpen #demo #tools label{display:block}body.qaOpen #demo #tools{gap:8px;padding:7px 10px}body.qaOpen #demo #tools select{font-size:14px;padding:0 3px}body.qaOpen #demo #tools button{padding:0 10px;font-size:14px}body.qaOpen #demo #tools select{margin-top:3px}body.qaOpen #demo #toggleQA{display:none}body.qaOpen #demo .tiletop{margin:8px 8px 0}body.qaOpen #demo .tiletop small{font-size:12px}body.qaOpen #demo .tiletop b{font-size:16px}body.qaOpen #demo .chartfoot{font-size:12px}}
+@media(max-width:1349px){#qa{box-shadow:-6px 0 35px #062e4229}}
+@media(max-height:760px){#qa{gap:6px;padding:12px 15px}#qa .qs button{padding:4px}#qaLog article{margin:5px 0}}
+@media(max-width:1060px){#demo .qaControls .status{padding:6px;font-size:12px}#demo .pages{gap:6px}}
+@media(max-width:890px){#demo .qaControls .status{display:none}#demo .qaControls{gap:0}#demo #toggleQA{padding:4px 7px;font-size:13px}}

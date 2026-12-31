@@ -1,0 +1,16 @@
+<aside id="qa" hidden aria-label="本地问答">
+ <header><div><b>本地问答</b><small>关键词检索 · 不调用大模型</small></div><button id="collapseQA" aria-label="收起问答">×</button></header>
+ <div id="qaWhere"></div>
+ <div class="qs">
+ <button data-ask="当前演示案例的三个种子呈现什么样的表现">本例三个种子</button>
+ <button data-ask="比较当前供体所有模型的误差">本例模型对比</button>
+ <button data-ask="Sound Life 开发组三个种子怎么样？">开发组结果</button>
+ <button data-ask="独立留出组的主次比较">留出主次比较</button>
+ <button data-ask="Wang 的受体内容总体有多大增益？">受体内容增量</button>
+ <button data-ask="为什么预测点数和实测细胞数不同？">点数与细胞数</button>
+ </div>
+ <div id="qaLog" aria-live="polite"></div>
+ <form id="qaForm"><textarea id="qaInput" maxlength="360" rows="2" placeholder="输入问题或匿名供体编号" aria-label="输入问题"></textarea>
+ <div class="qaRow"><button type="button" id="qaClear">清空</button><button id="qaGo">查询</button></div></form>
+ <small>个案解读会调出已保存的预测与随访。问题只在当前网页处理，不自动启动推理。</small>
+</aside>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="101.25mm" viewBox="0 0 1600 900" role="img">
+<title>从接种前的 B 细胞集合，预测接种后的状态分布</title><desc>两条路线分别训练。Sound Life 用 RNA 预测第 90 天的分布，Wang 加入 BCR 特征预测第 7 天的分布。</desc>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="56" y="38" width="10" height="25" rx="3" fill="#00766F" stroke="none" stroke-width="1"/>
+<text x="82" y="60" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#102E43">ImmunoSTATE</text>
+<line x1="288" y1="39" x2="288" y2="63" stroke="#465F73" stroke-width="2" stroke-dasharray="none"/>
+<text x="310" y="60" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#00766F">模型架构</text>
+<text x="1544" y="60" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#465F73">01   /   04</text>
+<text x="56" y="123" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="700" text-anchor="start" fill="#102E43">从接种前的 B 细胞集合，预测接种后的状态分布</text>
+<text x="56" y="174" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#465F73">两条路线分别训练。Sound Life 用 RNA 预测第 90 天的分布，Wang 加入 BCR 特征预测第 7 天的分布。</text>
+<line x1="56" y1="201" x2="1544" y2="201" stroke="#D8E3E9" stroke-width="2" stroke-dasharray="none"/>
+<rect x="56" y="235" width="362" height="142" rx="15" fill="#EBF3FB" stroke="none" stroke-width="1"/>
+<circle cx="102" cy="284" r="16" fill="#E1EFF8" stroke="#245D99" stroke-width="2.7"/>
+<circle cx="100" cy="285" r="8.0" fill="#245D99" stroke="none" stroke-width="1"/>
+<circle cx="136" cy="278" r="14" fill="#E1EFF8" stroke="#245D99" stroke-width="2.7"/>
+<circle cx="134" cy="279" r="7.0" fill="#245D99" stroke="none" stroke-width="1"/>
+<circle cx="162" cy="305" r="17" fill="#E1EFF8" stroke="#245D99" stroke-width="2.7"/>
+<circle cx="160" cy="306" r="8.5" fill="#245D99" stroke="none" stroke-width="1"/>
+<circle cx="123" cy="311" r="18" fill="#E1EFF8" stroke="#245D99" stroke-width="2.7"/>
+<circle cx="121" cy="312" r="9.0" fill="#245D99" stroke="none" stroke-width="1"/>
+<circle cx="88" cy="321" r="12" fill="#E1EFF8" stroke="#245D99" stroke-width="2.7"/>
+<circle cx="86" cy="322" r="6.0" fill="#245D99" stroke="none" stroke-width="1"/>
+<circle cx="142" cy="342" r="13" fill="#E1EFF8" stroke="#245D99" stroke-width="2.7"/>
+<circle cx="140" cy="343" r="6.5" fill="#245D99" stroke="none" stroke-width="1"/>
+<circle cx="108" cy="344" r="10" fill="#E1EFF8" stroke="#245D99" stroke-width="2.7"/>
+<circle cx="106" cy="345" r="5.0" fill="#245D99" stroke="none" stroke-width="1"/>
+<text x="201" y="291" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#245D99">D0 单细胞 RNA</text>
+<text x="201" y="335" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="start" fill="#102E43">同一供体的细胞</text>
+<rect x="56" y="409" width="362" height="142" rx="15" fill="#F0EDFA" stroke="none" stroke-width="1"/>
+<path d="M95 508v-22l-13 -14m13 14l13 -14" fill="none" stroke="#6652A2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<line x1="82" y1="472" x2="77" y2="466" stroke="#A34C22" stroke-width="5" stroke-dasharray="none"/>
+<line x1="108" y1="472" x2="113" y2="466" stroke="#A34C22" stroke-width="5" stroke-dasharray="none"/>
+<path d="M127 487v-22l-13 -14m13 14l13 -14" fill="none" stroke="#6652A2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<line x1="114" y1="451" x2="109" y2="445" stroke="#A34C22" stroke-width="5" stroke-dasharray="none"/>
+<line x1="140" y1="451" x2="145" y2="445" stroke="#A34C22" stroke-width="5" stroke-dasharray="none"/>
+<path d="M159 508v-22l-13 -14m13 14l13 -14" fill="none" stroke="#6652A2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<line x1="146" y1="472" x2="141" y2="466" stroke="#A34C22" stroke-width="5" stroke-dasharray="none"/>
+<line x1="172" y1="472" x2="177" y2="466" stroke="#A34C22" stroke-width="5" stroke-dasharray="none"/>
+<text x="201" y="462" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#6652A2">配对 BCR</text>
+<text x="201" y="505" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="start" fill="#102E43">仅 Wang 使用</text>
+<line x1="418" y1="306" x2="478" y2="306" stroke="#245D99" stroke-width="3" stroke-dasharray="none"/>
+<path d="M474 299 L486 306 L474 313Z" fill="#245D99" stroke="#245D99" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<line x1="418" y1="480" x2="478" y2="480" stroke="#6652A2" stroke-width="3" stroke-dasharray="none"/>
+<path d="M474 473 L486 480 L474 487Z" fill="#6652A2" stroke="#6652A2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="490" y="235" width="369" height="316" rx="15" fill="#FFFFFF" stroke="#D8E3E9" stroke-width="2.5"/>
+<text x="517" y="283" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#00766F">逐细胞编码与融合</text>
+<text x="517" y="332" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#102E43">RNA 编码构成基础表征</text>
+<line x1="517" y1="361" x2="832" y2="361" stroke="#D8E3E9" stroke-width="2" stroke-dasharray="none"/>
+<text x="517" y="407" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#6652A2">Wang 记录配对状态</text>
+<text x="517" y="451" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#102E43">门控加入 V/J 家族与</text>
+<text x="517" y="490" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="start" fill="#102E43">CDR3 长度等特征</text>
+<text x="517" y="529" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#465F73">缺失时关闭受体内容分支</text>
+<line x1="859" y1="393" x2="915" y2="393" stroke="#00766F" stroke-width="3" stroke-dasharray="none"/>
+<path d="M911 386 L923 393 L911 400Z" fill="#00766F" stroke="#00766F" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="927" y="235" width="259" height="316" rx="15" fill="#E4F5F0" stroke="none" stroke-width="1"/>
+<line x1="1016" y1="280" x2="1096" y2="280" stroke="#00766F" stroke-width="3" stroke-dasharray="none"/>
+<line x1="1016" y1="280" x2="1096" y2="306" stroke="#88BAB8" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="1016" y1="280" x2="1096" y2="332" stroke="#88BAB8" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="1016" y1="280" x2="1096" y2="358" stroke="#88BAB8" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="1016" y1="306" x2="1096" y2="280" stroke="#88BAB8" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="1016" y1="306" x2="1096" y2="306" stroke="#00766F" stroke-width="3" stroke-dasharray="none"/>
+<line x1="1016" y1="306" x2="1096" y2="332" stroke="#88BAB8" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="1016" y1="306" x2="1096" y2="358" stroke="#88BAB8" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="1016" y1="332" x2="1096" y2="280" stroke="#88BAB8" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="1016" y1="332" x2="1096" y2="306" stroke="#88BAB8" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="1016" y1="332" x2="1096" y2="332" stroke="#00766F" stroke-width="3" stroke-dasharray="none"/>
+<line x1="1016" y1="332" x2="1096" y2="358" stroke="#88BAB8" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="1016" y1="358" x2="1096" y2="280" stroke="#88BAB8" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="1016" y1="358" x2="1096" y2="306" stroke="#88BAB8" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="1016" y1="358" x2="1096" y2="332" stroke="#88BAB8" stroke-width="1.6" stroke-dasharray="none"/>
+<line x1="1016" y1="358" x2="1096" y2="358" stroke="#00766F" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="1016" cy="280" r="7" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1096" cy="280" r="7" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1016" cy="306" r="7" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1096" cy="306" r="7" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1016" cy="332" r="7" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1096" cy="332" r="7" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1016" cy="358" r="7" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1096" cy="358" r="7" fill="#00766F" stroke="none" stroke-width="1"/>
+<text x="1056" y="416" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#00766F">ST 主干</text>
+<text x="1056" y="463" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#102E43">双向自注意力</text>
+<text x="1056" y="507" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#102E43">不编码细胞顺序</text>
+<line x1="1186" y1="393" x2="1242" y2="393" stroke="#00766F" stroke-width="3" stroke-dasharray="none"/>
+<path d="M1238 386 L1250 393 L1238 400Z" fill="#00766F" stroke="#00766F" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="1254" y="235" width="290" height="316" rx="15" fill="#F2F6F8" stroke="none" stroke-width="1"/>
+<circle cx="1350" cy="298" r="8" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1364" cy="281" r="7" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1375" cy="301" r="8" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1359" cy="321" r="7" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1385" cy="319" r="8" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1396" cy="292" r="7" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1406" cy="308" r="8" fill="#00766F" stroke="none" stroke-width="1"/>
+<circle cx="1430" cy="324" r="7" fill="#245D99" stroke="none" stroke-width="1"/>
+<circle cx="1421" cy="340" r="8" fill="#245D99" stroke="none" stroke-width="1"/>
+<circle cx="1448" cy="334" r="7" fill="#245D99" stroke="none" stroke-width="1"/>
+<circle cx="1440" cy="354" r="8" fill="#245D99" stroke="none" stroke-width="1"/>
+<circle cx="1411" cy="359" r="7" fill="#245D99" stroke="none" stroke-width="1"/>
+<circle cx="1457" cy="315" r="8" fill="#245D99" stroke="none" stroke-width="1"/>
+<text x="1399" y="416" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#102E43">预测状态分布</text>
+<text x="1399" y="463" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#00766F">起点 + 预测变化</text>
+<text x="1399" y="507" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#465F73">状态点数不代表细胞数</text>
+<text x="56" y="616" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#102E43">与官方 ST 的关键差别</text>
+<text x="1544" y="616" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="end" fill="#465F73">Sound Life 对照使用相同的收缩后 D0 输入与双向注意力</text>
+<line x1="56" y1="638" x2="1544" y2="638" stroke="#D8E3E9" stroke-width="2" stroke-dasharray="none"/>
+<text x="72" y="680" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#465F73">模型</text>
+<text x="472" y="680" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#465F73">送入 Transformer 的表征</text>
+<text x="1060" y="680" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#465F73">残差相加的位置</text>
+<line x1="56" y1="699" x2="1544" y2="699" stroke="#D8E3E9" stroke-width="2" stroke-dasharray="none"/>
+<text x="72" y="745" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#245D99">官方 ST 对照</text>
+<text x="472" y="745" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#102E43">细胞投影 + 固定扰动编码</text>
+<text x="1060" y="745" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#102E43">在隐空间相加，再做输出投影</text>
+<rect x="56" y="773" width="1488" height="79" rx="10" fill="#E4F5F0" stroke="none" stroke-width="1"/>
+<text x="72" y="823" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#00766F">ImmunoSTATE</text>
+<text x="472" y="823" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#102E43">RNA 编码，可接入受体信息</text>
+<text x="1060" y="823" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#00766F">先投影变化，再与输入相加</text>
+</svg>

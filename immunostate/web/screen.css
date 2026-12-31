@@ -1,0 +1,197 @@
+/* The viewport is measured after the active page and its controls have rendered. */
+#demo .chartfoot{flex-wrap:wrap;row-gap:3px}
+#demo .chartfoot #sampling{font-weight:600;color:var(--teal)}
+#demo .tiletop small{font-variant-numeric:tabular-nums}
+#demo .tiletop small strong{font-size:inherit}
+#demo .tile:nth-child(2) small{color:var(--teal);font-weight:600}
+#demo .tile canvas{min-width:0;min-height:0}
+#demo .chartfoot #legend{white-space:nowrap}
+#demo .chartfoot #legend i{width:58px}
+#demo .route{font-family:inherit}
+#demo #lab .modegroup label{display:flex;gap:10px;align-items:center;white-space:nowrap}
+#demo #lab .modegroup select{margin-top:0}
+#lab .modegroup label:not([hidden]) + #flag{display:none}
+#demo #lab .modegroup label[hidden]{display:none!important}
+@media(min-width:760px){
+#demo{--cap:220px;--gap:clamp(10px,1.2vw,24px);--pad:clamp(7px,1.3vh,18px)}
+#demo .top,#demo main{width:min(95%,1740px)}
+#demo .top{display:flex;min-height:clamp(46px,7vh,74px);padding:0;flex-wrap:nowrap;gap:clamp(12px,4vw,78px)}
+#demo .brand{font-size:clamp(20px,1.65vw,26px);gap:8px}
+#demo .brand svg{width:29px;height:29px}
+#demo .pages{order:0;flex-basis:auto;gap:clamp(14px,2vw,38px);height:auto;align-self:stretch}
+#demo .status{padding:6px 12px}
+#demo footer{padding:clamp(5px,1vh,12px) 0;font-size:13px}
+#demo .heading,#demo #lab{padding-top:var(--pad)}
+#demo .heading{padding-bottom:var(--pad)}
+#demo .heading h1,#demo #lab h1{font-size:clamp(24px,3.6vh,36px);margin:3px 0}
+#demo .kicker{font-size:clamp(14px,1.65vh,17px)}
+#demo .limit{padding:var(--pad) 0;font-size:clamp(14px,1.67vh,16px);line-height:1.5}
+#demo #tools{display:flex;align-items:flex-end;margin:var(--pad) 0 0;gap:var(--gap);padding:var(--pad) 16px}
+#demo #tools label{min-width:0}
+#demo #lab select,#demo #show,#demo #execute{height:clamp(34px,4.7vh,44px);font-size:clamp(14px,1.14vw,17px)}
+#demo #notice{padding:clamp(5px,.85vh,10px) 2px;min-height:0;line-height:1.45}
+#demo #panes{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+#demo .tiletop{margin:var(--pad) 14px 0;gap:6px}
+#demo .tilebox{height:var(--plot,220px);min-height:0;margin:1px 8px 6px}
+#demo .tiletop b{font-size:clamp(16px,1.95vh,20px)}
+#demo .tiletop small{font-size:clamp(13px,1.55vh,16px)}
+#demo .chartfoot{padding:clamp(5px,.9vh,10px) 2px;font-size:clamp(13px,1.55vh,15px);gap:4px 12px}
+#demo #scoreboard:not([hidden]){display:flex;flex-wrap:nowrap;gap:8px;padding:var(--pad) 16px}
+#demo #scores{flex:1;flex-wrap:nowrap;gap:3px}
+#demo #scores div{min-width:0}
+#demo #scores b{font-size:clamp(17px,2.2vh,21px)}
+#demo .grid{grid-template-rows:auto;grid-template-columns:minmax(0,1fr) clamp(350px,32%,550px);gap:var(--gap);align-items:stretch}
+#demo .grid>.side{grid-row:auto;grid-column:auto}
+#demo .grid .routes{gap:var(--gap);grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+#demo .grid figure{display:flex;flex-direction:column;align-self:start}
+#demo .grid .zoom{height:var(--art,250px);display:block;flex:none}
+#demo .grid .zoom img{object-fit:contain;width:100%;height:100%}
+#demo .grid figcaption{font-size:14px;padding:clamp(5px,.9vh,10px) 14px}
+#demo .grid .side{padding:clamp(10px,1.5vh,22px) clamp(13px,1.4vw,24px)}
+#demo .side .switch{margin-bottom:clamp(9px,1.4vh,18px)}
+#demo .readout h2{margin:5px 0 10px;font-size:clamp(18px,2.35vh,24px)}
+#demo .numbers{padding:clamp(6px,1.2vh,14px) 0;margin-bottom:7px}
+#demo .numbers strong{font-size:clamp(24px,2.1vw,36px)}
+#demo .readout .values>div{padding:5px 0}
+#demo .readout .explain{padding:10px 12px;line-height:1.6;margin:10px 0}
+#demo .routes .route{padding:clamp(12px,2.1vh,26px)}
+#demo .routes .route h2{font-size:clamp(21px,2.65vh,27px);margin:9px 10px 4px 0}
+#demo .routes .route small{margin-top:7px}
+#demo #large{width:min(96vw,158vh)}
+}
+@media(min-width:760px) and (max-height:790px){
+#demo{--pad:7px}
+#demo .heading,#lab .dashhead>div:first-child{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+#demo .heading h1,#demo #lab h1{order:-1;font-size:24px}
+#demo .heading p{flex-basis:100%;font-size:15px}
+#demo #lab h1{margin:4px 0}
+#demo #tools{margin-top:6px}
+#demo #tools label{display:flex;align-items:center;white-space:nowrap;gap:8px}
+#demo #tools select{margin:0;min-width:0;padding:0 8px}
+#demo #show,#demo #execute{padding:0 14px}
+#demo #scores div,#demo .scorehead small,#demo .side .values>div{font-size:14px}
+#demo .side .switch button{padding:7px 0}
+#demo .grid .route p{font-size:15px}
+#demo .side .explain{font-size:14px;padding:8px 10px;margin:7px 0}
+#demo .grid figcaption{padding:5px 14px}
+#demo .grid .side{padding:12px 16px}
+#demo .grid .readout h2{margin:4px 0 8px}
+#demo .grid .numbers{margin-bottom:4px;padding:6px 0}
+#demo .grid .values>div{padding:4px 0}
+#demo .routes .route{padding:12px 15px}
+#demo .grid .route h2{margin:6px 10px 3px 0}
+#demo .grid .day{padding:3px 8px}
+#demo .routes .route small{margin-top:5px}
+#demo .limit{padding:7px 0}
+#demo footer{padding:6px 0}
+}
+@media(min-width:760px) and (max-height:670px){
+#demo{--pad:5px}
+#demo .top{min-height:44px}
+#demo .grid .side{padding:10px 14px}
+#demo .grid .switch{margin-bottom:7px}
+#demo .heading p{font-size:14px}
+#demo .heading{gap:2px 16px}
+#demo .grid .readout .numbers{padding:4px 0}
+#demo .grid .numbers strong{font-size:24px}
+#demo .limit,#demo footer{padding:5px 0}
+#demo .grid .route small{margin-top:3px}
+#demo .grid .route p{line-height:1.4}
+#demo .grid .readout h2{font-size:18px;margin:3px 0 6px}
+#demo .grid .readout .explain{line-height:1.5}
+#demo .grid .route h2{font-size:20px}
+#demo .grid .route{padding:10px 14px}
+}
+@media(min-width:760px) and (max-width:1140px){
+#demo .top{gap:16px}
+#demo .pages{gap:12px}
+#demo #tools{gap:8px;padding:8px}
+#demo #lab select{padding:0 6px}
+#demo #lab #tools label{display:block;font-size:13px}
+#demo #tools label select{margin-top:3px}
+#demo #execute,#demo #show{padding:0 10px}
+#demo .grid{grid-template-columns:minmax(0,1fr) 345px}
+#demo .scorehead{padding-right:2px}
+#demo #scores div{font-size:13px}
+#demo .tiletop{margin:8px 10px 0}
+#demo .chartfoot{font-size:12px;gap:3px}
+#demo .grid .zoom img{min-width:0}
+}
+@media(min-width:760px) and (max-width:950px){
+#demo .top{gap:10px}
+#demo .pages button,#demo .status,#demo .grid figcaption{font-size:12px}
+#demo .brand{font-size:17px}
+#demo .grid{grid-template-columns:minmax(0,1fr) 315px}
+#demo .top .pages{gap:8px}
+#demo .tiletop small{font-size:12px}
+#demo .grid .route b{font-size:14px}
+#demo #lab .limit,#demo #lab select{font-size:13px}
+#demo .grid .side{padding:10px}
+#demo .tiletop b{font-size:14px}
+#demo .status{padding:5px}
+}
+@media(max-width:759px){
+#demo .chartfoot{display:flex;flex-direction:column;align-items:start;font-size:13px;gap:5px}
+#demo .grid img{min-width:0}
+#demo #lab label select{min-width:0}
+#demo #lab .tiletop{margin:10px 12px 0}
+#demo #lab .tilebox{margin:0 5px 6px}
+}
+@media(max-width:759px){
+#demo .top{padding-top:5px;gap:2px}
+#demo .pages{height:35px}
+#demo .heading,#demo #lab{padding-top:8px}
+#demo .heading{padding-bottom:8px}
+#demo h1,#demo #lab h1{font-size:20px;margin:2px 0}
+#demo .heading p,#demo .limit,#demo .route p,#demo .kicker,#demo .route small,#demo #notice{font-size:13px;line-height:1.45}
+#demo #lab .dashhead{gap:0;align-items:center}
+#demo #lab .dashhead h1{font-size:18px}
+#demo #lab .modegroup label{font-size:0;gap:0}
+#demo #lab .modegroup select{width:98px}
+#demo #tools{margin-top:5px;gap:6px;padding:7px 9px}
+#demo #lab #tools label{font-size:12px;line-height:1.3}
+#demo #tools label:nth-child(3){display:flex;align-items:center;gap:8px;white-space:nowrap}
+#demo #tools select,#demo #lab .modegroup select{height:32px;font-size:13px;margin:0;padding:0 5px}
+#demo #show,#demo #execute{height:32px;font-size:14px}
+#demo #notice{padding:6px 0;min-height:0}
+#demo #panes{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#demo .tile{border-radius:9px}
+#demo #lab .tiletop{margin:5px 0;display:block;text-align:center}
+#demo #lab .tiletop b{font-size:13px}
+#demo #lab .tiletop small{font-size:11px;white-space:nowrap}
+#demo #lab .tilebox{height:min(30vw,21vh);margin:0 3px 5px}
+#demo #lab .pending{gap:6px;text-align:center;font-size:12px;line-height:1.4}
+#demo #lab .pending i{width:28px;height:28px;line-height:26px;font-size:16px}
+#demo .chartfoot{gap:2px;font-size:12px;padding:6px 0}
+#demo #scoreboard:not([hidden]){padding:7px 8px;gap:6px}
+#demo .scorehead{display:flex;align-items:center;gap:8px;font-size:13px}
+#demo .scorehead small{font-size:12px}
+#demo #scores{justify-content:center}
+#demo #scores div{font-size:12px;min-width:94px}
+#demo #scores div b{font-size:14px}
+#demo footer{font-size:12px;padding:5px 0}
+#demo .grid{gap:6px}
+#demo .limit,#demo #lab .limit{padding:6px 0;font-size:12px}
+#demo .grid .side,#demo .route{padding:9px 12px}
+#demo .readout h2{font-size:17px;margin:3px 0}
+#demo .switch{margin-bottom:5px}
+#demo .switch button{padding:4px 0;font-size:14px}
+#demo .readout .numbers{padding:2px 0;margin:0}
+#demo .numbers strong{font-size:21px}
+#demo .values>div{padding:3px 0;font-size:13px}
+#demo .readout .explain{font-size:13px;padding:6px 9px;margin:3px 0;line-height:1.4}
+#demo .grid .routes{gap:6px}
+#demo .route .day{float:right;margin:0 20px 0 0;font-size:12px;padding:4px}
+#demo .route h2{font-size:18px;margin:0 6px 3px 0}
+#demo .route small{margin-top:4px}
+#demo .route b{font-size:13px}
+#demo .grid figcaption{padding:4px 7px;font-size:11px}
+#demo .grid .enlarge{font-size:11px}
+#demo .grid .zoom img{object-fit:contain;height:min(26vh,52vw)}
+#demo #lab canvas{cursor:zoom-in}
+#demo #large.single #full{width:100%}
+#demo #large.single{width:min(96vw,88vh)}
+}
+#demo #large.single{width:min(92vw,88vh)}#demo #large.single #full{width:100%}
+#demo .side .seedtabs button{font-variant-numeric:tabular-nums}
+@media(max-width:759px){#demo .pages{gap:0;justify-content:space-between}#demo .pages button{font-size:13px;padding:0 1px}#demo #lab h1{font-size:17px}#demo .kicker{font-size:12px}}

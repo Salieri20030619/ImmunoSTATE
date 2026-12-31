@@ -1,0 +1,12 @@
+<section class="view" id="lab">
+<div class="dashhead"><div><div class="kicker" id="taskinfo"></div><h1>预测随访时的 B 细胞分布</h1></div><div class="modegroup"><label LIVE_ONLY>运行模式<select id="mode"><option value="live">实时推理</option><option value="play">结果回放</option></select></label><b id="flag">MODE_LABEL</b></div></div>
+<div id="tools"><label>任务<select id="study"><option value="S">Sound Life · D90</option><option value="W">Wang · D7</option></select></label>
+<label>演示供体<select id="case"></select></label>
+<label>预测方法<select id="model"></select></label>
+<button id="execute">RUN_LABEL</button><button id="show" disabled>显示真实随访</button></div>
+<div id="notice" role="status"></div>
+<div id="panes"></div>
+<div class="chartfoot"><div id="legend">每格占比 <i></i> 0 → 1% 及以上</div><span id="sampling"></span><span>统一坐标和色标 · 超出 ±5 并入边缘</span></div>
+<section id="scoreboard" hidden><div class="scorehead"><b>原评测误差</b><small>50 维能量距离 V，越低越好</small></div><div id="scores"></div></section>
+<div class="limit" id="brief"></div>
+</section>
