@@ -59,7 +59,7 @@ def make_app(bundle, predict=None):
         ),
         ui.HTML(body),
         ui.tags.script(ui.HTML(js)),
-        title="ImmunoSTATE | 合成示例" if bundle.synthetic else "ImmunoSTATE | 供体预测",
+        title="ImmunoSTATE | 实时推理" if predict else "ImmunoSTATE | 研究回放",
         lang="zh-CN",
     )
 

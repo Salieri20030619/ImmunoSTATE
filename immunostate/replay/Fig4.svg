@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="101.25mm" viewBox="0 0 1600 900" role="img">
+<title>架构次比较降误 13.43%，等权融合主比较降误 5.64%</title><desc>同队列 12 人一次性留出，只有种子 42。两项比较均以相同收缩输入的官方 ST 为参照。</desc>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="56" y="38" width="10" height="25" rx="3" fill="#245D99" stroke="none" stroke-width="1"/>
+<text x="82" y="60" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#102E43">ImmunoSTATE</text>
+<line x1="288" y1="39" x2="288" y2="63" stroke="#465F73" stroke-width="2" stroke-dasharray="none"/>
+<text x="310" y="60" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#245D99">Sound Life   /   单种子独立留出</text>
+<text x="1544" y="60" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#465F73">04   /   04</text>
+<text x="56" y="123" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="700" text-anchor="start" fill="#102E43">架构次比较降误 13.43%，等权融合主比较降误 5.64%</text>
+<text x="56" y="174" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" text-anchor="start" fill="#465F73">同队列 12 人一次性留出，只有种子 42。两项比较均以相同收缩输入的官方 ST 为参照。</text>
+<line x1="56" y1="201" x2="1544" y2="201" stroke="#D8E3E9" stroke-width="2" stroke-dasharray="none"/>
+<text x="56" y="256" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#102E43">平均能量距离 V，越低越好</text>
+<text x="56" y="310" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#465F73">按供体等权计算，横轴局部放大</text>
+<line x1="815" y1="234" x2="815" y2="710" stroke="#D8E3E9" stroke-width="2" stroke-dasharray="none"/>
+<line x1="300.0" y1="335" x2="300.0" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="300.0" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">0.050</text>
+<line x1="368.59999999999997" y1="335" x2="368.59999999999997" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="368.59999999999997" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">0.055</text>
+<line x1="437.19999999999993" y1="335" x2="437.19999999999993" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="437.19999999999993" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">0.060</text>
+<line x1="505.80000000000007" y1="335" x2="505.80000000000007" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="505.80000000000007" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">0.065</text>
+<line x1="574.4000000000001" y1="335" x2="574.4000000000001" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="574.4000000000001" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">0.070</text>
+<line x1="643.0" y1="335" x2="643.0" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="643.0" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">0.075</text>
+<text x="56" y="374" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#245D99">官方 ST</text>
+<line x1="300" y1="366" x2="643" y2="366" stroke="#D8E3E9" stroke-width="1.3" stroke-dasharray="4 6"/>
+<rect x="519.0036399999999" y="354" width="24" height="24" rx="2" fill="#245D99" stroke="#FFFFFF" stroke-width="2"/>
+<text x="784" y="374" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="end" fill="#245D99">0.066837</text>
+<text x="56" y="433" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#00766F">ImmunoSTATE</text>
+<line x1="300" y1="425" x2="643" y2="425" stroke="#D8E3E9" stroke-width="1.3" stroke-dasharray="4 6"/>
+<circle cx="407.88035999999994" cy="425" r="12" fill="#00766F" stroke="#FFFFFF" stroke-width="2"/>
+<text x="784" y="433" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="end" fill="#00766F">0.057863</text>
+<text x="56" y="492" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#465F73">强岭回归</text>
+<line x1="300" y1="484" x2="643" y2="484" stroke="#D8E3E9" stroke-width="1.3" stroke-dasharray="4 6"/>
+<circle cx="616.8771199999999" cy="484" r="12" fill="#465F73" stroke="#FFFFFF" stroke-width="2"/>
+<text x="784" y="492" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="end" fill="#465F73">0.073096</text>
+<text x="56" y="551" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#6652A2">固定等权融合</text>
+<line x1="300" y1="543" x2="643" y2="543" stroke="#D8E3E9" stroke-width="1.3" stroke-dasharray="4 6"/>
+<path d="M479.27923999999996 529l14 14l-14 14l-14 -14Z" fill="#6652A2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="784" y="551" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="end" fill="#6652A2">0.063067</text>
+<text x="56" y="610" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#A34C22">沿用收缩后 D0</text>
+<line x1="300" y1="602" x2="643" y2="602" stroke="#D8E3E9" stroke-width="1.3" stroke-dasharray="4 6"/>
+<rect x="318.34864" y="590" width="24" height="24" rx="2" fill="#A34C22" stroke="#FFFFFF" stroke-width="2"/>
+<text x="784" y="610" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="end" fill="#A34C22">0.052212</text>
+<text x="851" y="256" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#102E43">同一供体的误差改善</text>
+<text x="851" y="310" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#465F73">官方 ST 减去比较方法，正值表示改善</text>
+<line x1="875.0" y1="336" x2="875.0" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="875.0" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">−0.03</text>
+<line x1="966.5714285714286" y1="336" x2="966.5714285714286" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="966.5714285714286" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">−0.02</text>
+<line x1="1058.142857142857" y1="336" x2="1058.142857142857" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1058.142857142857" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">−0.01</text>
+<line x1="1149.7142857142858" y1="336" x2="1149.7142857142858" y2="635" stroke="#465F73" stroke-width="2.5" stroke-dasharray="none"/>
+<text x="1149.7142857142858" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">0</text>
+<line x1="1241.2857142857142" y1="336" x2="1241.2857142857142" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1241.2857142857142" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">0.01</text>
+<line x1="1332.857142857143" y1="336" x2="1332.857142857143" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1332.857142857143" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">0.02</text>
+<line x1="1424.4285714285713" y1="336" x2="1424.4285714285713" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1424.4285714285713" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">0.03</text>
+<line x1="1516.0" y1="336" x2="1516.0" y2="635" stroke="#D8E3E9" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1516.0" y="669" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#465F73">0.04</text>
+<rect x="840" y="351" width="714" height="48" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="852" y="382" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#6652A2">主比较  固定等权融合</text>
+<text x="1544" y="382" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#6652A2">5.64%     5/12 人改善</text>
+<line x1="903.4849344613663" y1="441" x2="1500.0195452112303" y2="441" stroke="#6652A2" stroke-width="4" stroke-dasharray="none"/>
+<line x1="903.4849344613663" y1="429" x2="903.4849344613663" y2="453" stroke="#6652A2" stroke-width="3" stroke-dasharray="none"/>
+<line x1="1500.0195452112303" y1="429" x2="1500.0195452112303" y2="453" stroke="#6652A2" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="1184.2384640471298" cy="441" r="12" fill="#6652A2" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="840" y="498" width="714" height="48" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="852" y="529" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#00766F">次比较  ImmunoSTATE</text>
+<text x="1544" y="529" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#00766F">13.43%     9/12 人改善</text>
+<line x1="1031.8893744682525" y1="588" x2="1447.1073796354108" y2="588" stroke="#00766F" stroke-width="4" stroke-dasharray="none"/>
+<line x1="1031.8893744682525" y1="576" x2="1031.8893744682525" y2="600" stroke="#00766F" stroke-width="3" stroke-dasharray="none"/>
+<line x1="1447.1073796354108" y1="576" x2="1447.1073796354108" y2="600" stroke="#00766F" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="1231.8872525989316" cy="588" r="12" fill="#00766F" stroke="#FFFFFF" stroke-width="2"/>
+<text x="851" y="712" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#465F73">圆点为均差，横线为供体差值范围。</text>
+<rect x="56" y="746" width="1488" height="123" rx="12" fill="#EAF2FA" stroke="none" stroke-width="1"/>
+<text x="80" y="795" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#102E43">主比较将 ImmunoSTATE 与强岭等权融合。改善人数不足一半，剔除部分技术组后结果会反转。</text>
+<text x="80" y="841" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" text-anchor="start" fill="#465F73">直接沿用收缩起点的误差最低。单次留出支持架构收益的方向，尚不能证明能稳定预测个体变化。</text>
+</svg>

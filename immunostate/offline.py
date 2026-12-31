@@ -7,7 +7,7 @@ from .views import assets, page
 def render(bundle):
     css, js = assets(bundle)
     body = page(bundle, offline=True)
-    title = "合成示例" if bundle.synthetic else "供体回放"
+    title = "研究回放" if bundle.bundled else "供体回放"
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,7 +20,7 @@ def export(bundle, path, *, allow_private=False):
     path = Path(path).resolve()
     if path.suffix.lower() != ".html":
         raise ValueError("Use a .html destination")
-    if not bundle.synthetic:
+    if not bundle.bundled:
         if not allow_private:
             raise ValueError(
                 "A private HTML contains follow-up data. Pass --allow-private-export explicitly."

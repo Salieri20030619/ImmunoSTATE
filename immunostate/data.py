@@ -70,7 +70,7 @@ class Bundle:
     evidence: dict
     summary: dict
     figures: tuple
-    synthetic: bool
+    bundled: bool = False
 
     def __post_init__(self):
         if set(self.cases) != set(KEYS) or set(self.seeds) != {
@@ -132,22 +132,27 @@ class Bundle:
 
 
 def read_bundle(root=None):
-    if root is None:
-        from .sample import example
+    """The packaged replay is the only default. Missing assets fail closed."""
+    bundled = root is None
+    if bundled:
+        assets = Path(__file__).resolve().parent / "replay"
+        cases_dir = assets / "cases"
+        figures = (WEB / "architecture.svg",) + tuple(
+            assets / f"Fig{i}.svg" for i in range(2, 5)
+        )
+    else:
+        root = Path(root).resolve(strict=True)
+        assets = root / "assets" if (root / "assets").is_dir() else root / "app86"
+        cases_dir = root / "public"
+        figures = tuple(assets / "www" / f"Fig{i}.svg" for i in range(1, 5))
 
-        return example()
-
-    root = Path(root).resolve(strict=True)
-    # The first layout is portable. The second supports an existing installation.
-    assets = root / "assets" if (root / "assets").is_dir() else root / "app86"
-    cases = {k: case(k, load(root / "public" / f"{k}.json")) for k in KEYS}
     return Bundle(
-        cases,
+        {k: case(k, load(cases_dir / f"{k}.json")) for k in KEYS},
         load(assets / "wang_seeds.json"),
         load(assets / "evidence.json"),
         load(assets / "summary.json"),
-        tuple((assets / "www" / f"Fig{i}.svg").read_bytes() for i in range(1, 5)),
-        synthetic=False,
+        tuple(p.read_bytes() for p in figures),
+        bundled=bundled,
     )
 
 

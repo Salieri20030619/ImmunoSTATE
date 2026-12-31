@@ -16,7 +16,7 @@ def main():
     export.add_argument("--allow-private-export", action="store_true")
     for cmd in (serve, export):
         cmd.add_argument(
-            "--data-dir", type=Path, help="Trusted external data directory (default: synthetic)"
+            "--data-dir", type=Path, help="Trusted external data directory (default: bundled research replay)"
         )
 
     args = parser.parse_args()

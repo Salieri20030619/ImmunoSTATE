@@ -9,6 +9,7 @@ from pathlib import Path
 
 from immunostate.data import KEYS, METHODS, SEEDS, case, read_bundle, valid_grid, valid_scores
 from immunostate.live import connect, decode
+from tests.fixtures import example
 from immunostate.offline import export, render
 from immunostate.online import Playback
 from immunostate.views import json_script, page
@@ -31,7 +32,8 @@ class ReplayTests(unittest.TestCase):
                 self.assertEqual(row["scores"], bundle.seeds[key]["42"])
 
     def test_fixture_repeatability(self):
-        self.assertEqual(self.bundle, read_bundle())
+        self.assertEqual(example(), example())
+        self.assertNotEqual(example().cases, self.bundle.cases)
 
     def test_reject_malformed_case(self):
         row = deepcopy(self.bundle.cases["S01"])
@@ -58,7 +60,9 @@ class ReplayTests(unittest.TestCase):
 
     def test_offline_artifact(self):
         doc = render(self.bundle)
-        self.assertIn("合成示例", doc)
+        self.assertNotIn("合成示例", doc)
+        self.assertIn("GSE271896",doc)
+        self.assertIn("GSE175524",doc)
         self.assertIn("default-src 'none'", doc)
         self.assertNotIn('<option value="live">', doc)
         self.assertNotIn("<script src=", doc)
@@ -74,7 +78,7 @@ class ReplayTests(unittest.TestCase):
     def test_private_export_requires_consent(self):
         from dataclasses import replace
 
-        private = replace(self.bundle, synthetic=False)
+        private = replace(self.bundle, bundled=False)
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError):
                 export(private, Path(tmp) / "secret.html")
@@ -90,6 +94,7 @@ class ReplayTests(unittest.TestCase):
             connect(self.bundle, None, None)
 
     def test_private_server_adapter(self):
+        fixture = example()
         # Construct an external bundle from fixtures, never from research files.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -97,19 +102,19 @@ class ReplayTests(unittest.TestCase):
             assets = root / "assets"
             public.mkdir()
             (assets / "www").mkdir(parents=True)
-            for k, v in self.bundle.cases.items():
+            for k, v in fixture.cases.items():
                 (public / (k + ".json")).write_text(json.dumps(v), encoding="utf8")
             for name, v in [
-                ("summary", self.bundle.summary),
-                ("evidence", self.bundle.evidence),
-                ("wang_seeds", self.bundle.seeds),
+                ("summary", fixture.summary),
+                ("evidence", fixture.evidence),
+                ("wang_seeds", fixture.seeds),
             ]:
                 (assets / (name + ".json")).write_text(json.dumps(v), encoding="utf8")
-            for i, b in enumerate(self.bundle.figures, 1):
+            for i, b in enumerate(fixture.figures, 1):
                 (assets / "www" / f"Fig{i}.svg").write_bytes(b)
             private = read_bundle(root)
-            self.assertFalse(private.synthetic)
-            self.assertEqual(private.cases, self.bundle.cases)
+            self.assertFalse(private.bundled)
+            self.assertEqual(private.cases, fixture.cases)
             self.assertIn('value="live"', page(private, live=True))
 
     def test_binary_response_contract(self):

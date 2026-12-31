@@ -1,7 +1,6 @@
 (()=>{
 const $=id=>document.getElementById(id),bank=JSON.parse($('bank').textContent),offline=!!bank.S01.target
 const labels={S:{RI:"ImmunoSTATE",RO:"官方 ST",F:"固定等权融合",ridge:"强岭回归",copyR:"沿用收缩 D0"},W:{rna:"仅 RNA",mask:"RNA + 恢复标记",table:"RNA + 标记 + 受体内容"}}
-const sample=$('demo').dataset.sample==='1'
 let id=0,result=null,answer=null,working=false,timer,timeout,ready=offline
 const key=()=>$('case').value,study=()=>$('study').value,model=()=>$('model').value
 const mode=()=>offline?'play':$('mode').value
@@ -22,12 +21,11 @@ function setup(){
  if(!sl)$('model').value='table'
  $('taskinfo').textContent=sl?'SOUND LIFE　 /　 种子 42　 /　 D0 → D90　 /　 RNA':'WANG　 /　 种子 42　 /　 D0 → D7　 /　 RNA + BCR'
  $('brief').innerHTML=sl?'<b>同队列演示</b>此处为种子 42 的单模型演示。模型由 53 名开发供体训练。12 名演示供体已经完成一次性评测。D0 图展示收缩前的起点，模型输入按训练参考收缩。':'<b>逐人留出</b>此处使用种子 42。每名供体使用另外 5 人训练的模型。未恢复配对受体的细胞保留 RNA。不同供体使用不同的投影，不能直接比较位置。'
- if(sample)$('brief').innerHTML='<b>合成示例</b>点云和分数由程序分别生成，仅用于演示操作，不代表研究结果。'
  reset()
 }
 function reset(){
  id++;result=null;answer=null;lock(false)
- $('flag').textContent=sample?'合成示例':offline?'离线回放':mode()==='play'?'结果回放':'实时推理'
+ $('flag').textContent=offline?'离线回放':mode()==='play'?'结果回放':'实时推理'
  $('flag').dataset.replay=mode()==='play'?'yes':'no'
  $('execute').textContent=mode()==='live'?'运行预测':'回放预测'
  $('show').textContent='显示真实随访'

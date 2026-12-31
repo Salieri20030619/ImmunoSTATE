@@ -3,7 +3,7 @@
 from random import Random
 from statistics import mean, stdev
 
-from .data import Bundle, KEYS, SEEDS, WEB, case
+from immunostate.data import Bundle, KEYS, SEEDS, WEB, case
 
 
 def cloud(rng, n, shift):
@@ -178,4 +178,4 @@ def example():
             ],
         ),
     )
-    return Bundle(cases, seed_scores, ev, dict(dev=dict(n=53), pairs=pairs), figures, True)
+    return Bundle(cases, seed_scores, ev, dict(dev=dict(n=53), pairs=pairs), figures, False)

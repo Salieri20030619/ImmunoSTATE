@@ -62,3 +62,27 @@ qa/
 *.secrets.*
 credentials*
 secrets/
+
+# Only reviewable, fixed replay slots and the three named summaries.
+_site/
+!immunostate/replay/cases/S01.json
+!immunostate/replay/cases/S02.json
+!immunostate/replay/cases/S03.json
+!immunostate/replay/cases/S04.json
+!immunostate/replay/cases/S05.json
+!immunostate/replay/cases/S06.json
+!immunostate/replay/cases/S07.json
+!immunostate/replay/cases/S08.json
+!immunostate/replay/cases/S09.json
+!immunostate/replay/cases/S10.json
+!immunostate/replay/cases/S11.json
+!immunostate/replay/cases/S12.json
+!immunostate/replay/cases/W01.json
+!immunostate/replay/cases/W02.json
+!immunostate/replay/cases/W03.json
+!immunostate/replay/cases/W04.json
+!immunostate/replay/cases/W05.json
+!immunostate/replay/cases/W06.json
+!immunostate/replay/summary.json
+!immunostate/replay/evidence.json
+!immunostate/replay/wang_seeds.json

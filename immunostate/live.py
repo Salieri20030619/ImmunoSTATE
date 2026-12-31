@@ -52,7 +52,7 @@ def decode(key, raw, info):
 
 
 def connect(bundle, root, endpoint):
-    if bundle.synthetic or not hasattr(socket, "AF_UNIX"):
+    if bundle.bundled or not hasattr(socket, "AF_UNIX"):
         raise ValueError("Use a private data bundle and a Unix socket")
     reference = load(Path(root) / "qa" / "expected.json")
     path = Path(endpoint).resolve(strict=True)

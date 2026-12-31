@@ -2,7 +2,6 @@
 'use strict'
 const $=id=>document.getElementById(id),one=s=>document.querySelector(s)
 const e=JSON.parse($('resultsLocal').textContent),a=e.summary,ui=window.demoReadOnly
-const sample=$('demo').dataset.sample==='1'
 const titles={lab:'预测演示',dev:'开发组',sl:'独立留出',overview:'模型架构',wang:'Wang'}
 const sel=(i,v)=>{const node=$(i);if(![...node.options].some(o=>o.value===v))throw Error('invalid selection');node.value=v;node.dispatchEvent(new Event('change'))}
 const go=k=>one('.pages [data-page="'+k+'"]').click()
@@ -17,7 +16,6 @@ function open(show){
  if(show)$('qaInput').focus()
 }
 function say(title,text,cls=''){
- if(sample&&title)title='合成示例 · '+title
  const n=document.createElement('article')
  if(title){let h=document.createElement('b');h.textContent=title;n.appendChild(h)}
  n.className=cls;n.append(document.createTextNode(text));$('qaLog').append(n)
@@ -36,14 +34,14 @@ function compare(scores,names){
 function summarise(which){
  if(which==='dev'){
   const z=a.sl.RO
-  return 'Sound Life 开发组，53 人。ImmunoSTATE 单模型相对同输入官方 ST 的误差降幅如下。\n'+e.seeds.map((s,i)=>s+'　'+pct(e.sl.RO[i].rel)+'，'+e.sl.RO[i].wins+'/53 人改善').join('\n')+'\n三个降幅平均为 '+z.mean.toFixed(2)+'%，'+z.always+'/53 人三次都改善。'+(sample?'':'整体误差仍高于直接沿用收缩 D0。')
+  return 'Sound Life 开发组，53 人。ImmunoSTATE 单模型相对同输入官方 ST 的误差降幅如下。\n'+e.seeds.map((s,i)=>s+'　'+pct(e.sl.RO[i].rel)+'，'+e.sl.RO[i].wins+'/53 人改善').join('\n')+'\n三个降幅平均为 '+z.mean.toFixed(2)+'%，'+z.always+'/53 人三次都改善。'+'整体误差仍高于直接沿用收缩 D0。'
  }
  if(which==='sl'){
   const f=e.hold.primary,i=e.hold.secondary
-  return '同队列 12 人，仅种子 42，均以官方 ST 为参照。\n主比较为等权集成，误差'+pct(f.rel)+'，'+f.wins+'/12 人改善'+(sample?'。':'，支持有限。')+'\n架构次比较为 ImmunoSTATE 单模型，误差'+pct(i.rel)+'，'+i.wins+'/12 人改善。'+(sample?'':'\n直接沿用收缩 D0 误差最低。')
+  return '同队列 12 人，仅种子 42，均以官方 ST 为参照。\n主比较为等权集成，误差'+pct(f.rel)+'，'+f.wins+'/12 人改善'+'，支持有限。'+'\n架构次比较为 ImmunoSTATE 单模型，误差'+pct(i.rel)+'，'+i.wins+'/12 人改善。'+'\n直接沿用收缩 D0 误差最低。'
  }
  const c=a.wang.STcontent
- return 'Wang 6 名供体逐人留出。完整输入相对仅 RNA 平均'+pct(a.wang.STtotal.mean)+'，仅加恢复标记平均'+pct(a.wang.STmask.mean)+'。\n在已有标记的基础上，加入受体内容平均'+pct(c.mean)+'（种子间标准差 '+c.sd.toFixed(2)+' 个百分点）。\n'+e.seeds.map((k,i)=>k+'　'+pct(e.wang.STcontent[i].rel)).join('\n')+'\n6 名供体中只有 '+c.always+' 名三次都改善。'+(sample?'':'尚未证实同细胞受体内容具有稳定增益。')
+ return 'Wang 6 名供体逐人留出。完整输入相对仅 RNA 平均'+pct(a.wang.STtotal.mean)+'，仅加恢复标记平均'+pct(a.wang.STmask.mean)+'。\n在已有标记的基础上，加入受体内容平均'+pct(c.mean)+'（种子间标准差 '+c.sd.toFixed(2)+' 个百分点）。\n'+e.seeds.map((k,i)=>k+'　'+pct(e.wang.STcontent[i].rel)).join('\n')+'\n6 名供体中只有 '+c.always+' 名三次都改善。'+'尚未证实同细胞受体内容具有稳定增益。'
 }
 async function results(k,m,need){
  let s=ui.get()

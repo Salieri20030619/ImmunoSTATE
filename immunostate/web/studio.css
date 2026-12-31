@@ -400,5 +400,3 @@ body[data-appearance]{background:linear-gradient(165deg,#f4f9fb 0,#f4f7fb 45%,#f
  #demo #lab .tiletop .daymark{font-size:11px}
  #demo #tools #model{font-size:12px}
 }
-
-#demo[data-sample="1"] #flag{color:#90400b;background:#fff1dc;border-color:#fadeae}

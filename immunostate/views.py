@@ -22,9 +22,6 @@ def assets(bundle):
         (WEB / f"{n}.js").read_text(encoding="utf8")
         for n in ("nav", "lab", "screen", "qa", "studio")
     )
-    if bundle.synthetic:
-        js = js.replace("显示真实随访", "显示模拟随访").replace("真实随访", "模拟随访")
-        js = js.replace("原评测", "模拟案例").replace("实测", "模拟观测")
     return css, js
 
 
@@ -40,22 +37,27 @@ def lab_page(offline, live):
 
 
 def page(bundle, offline=False, live=False):
-    if live and (offline or bundle.synthetic):
+    if live and (offline or bundle.bundled):
         raise ValueError("Real inference is available only on the private server")
-    synth = bundle.synthetic
-    label = "合成示例" if synth else "研究回放"
+    label = "研究回放" if bundle.bundled else "本地数据"
     mode = "离线回放" if offline else "Shiny for Python"
     info = (
-        "图中的点、误差和队列比较都是软件测试用的模拟值。分数与图形分别生成，不能用于比较模型性能。"
-        if synth
-        else "回放展示已保存的结果，起点与随访来自两次采样。三张图使用相同的二维投影，误差取自原始评测。"
+        "回放展示已保存的结果，起点与随访来自两次采样。三张图使用相同的二维投影，误差取自原始评测。"
     )
     if live:
         info += "实时推理调用已配置的本地服务，核对输出后才能展示预测。"
     elif offline:
         info += "本文件包含完整回放数据，可以直接在浏览器中读取。"
     qa = (WEB / "qa.html").read_text(encoding="utf8")
-    panel = f"""<div id="demo" data-sample="{int(synth)}">
+    credit = ""
+    if bundle.bundled:
+        credit = """<h3>数据来源与使用</h3>
+        <p>Sound Life · Allen Institute for Immunology · Gong 等
+        <a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271896">GSE271896</a><br>
+        Wang 等 · <a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE175524">GSE175524</a></p>
+        <p>这里展示 ImmunoSTATE 计算的分布网格与评测结果。请引用原研究和本项目，遵守来源方的使用条件。详情见仓库 DATA_SOURCES.md。</p>"""
+    source = "bundled" if bundle.bundled else "external"
+    panel = f"""<div id="demo" data-source="{source}">
     <header><div class="top">
     <div class="brand">ImmunoSTATE</div>
     <nav class="pages" aria-label="演示章节">
@@ -77,9 +79,7 @@ def page(bundle, offline=False, live=False):
     <div class="kicker">ImmunoSTATE</div><h2>{label}说明</h2><p>{info}</p>
     <h3>如何阅读分布</h3><p>色深表示每格的点数占比。预测点数描述分布采样，不能推断体内细胞总数。</p>
     <h3>种子与模型</h3><p>单个案例的分布展示种子 42。多模态任务还可查询三种子的误差。等权融合合并两组预测点。</p>
-    </dialog></div>{qa}"""
-    if synth:
-        panel = panel.replace("显示真实随访", "显示模拟随访")
+    {credit}</dialog></div>{qa}"""
     return (
         panel
         + json_script("resultsLocal", bundle.evidence)
@@ -93,9 +93,7 @@ def figure(bundle, i):
         "结构示意"
         if i == 1
         else (
-            "合成示例，仅供交互演示"
-            if bundle.synthetic
-            else "单种子留出，横线为供体差值范围" if i == 4 else "图中包含全部三个种子"
+            "单种子留出，横线为供体差值范围" if i == 4 else "图中包含全部三个种子"
         )
     )
     return f"""<figure><button aria-label="放大{title}" class="zoom" data-zoom="{i}">
@@ -114,9 +112,7 @@ def holdout(bundle):
         for i, key in enumerate(("fusion", "architecture"))
     )
     note = (
-        "数值用于演示页面操作。"
-        if bundle.synthetic
-        else "一次性评测仅用原种子 42。未融合的架构比较是预设次比较。"
+        "一次性评测仅用原种子 42。未融合的架构比较是预设次比较。"
     )
     return f"""<section class="view" id="sl" hidden>
     <div class="heading"><div class="kicker">种子 42　/　D0 至 D90　/　同队列 12 人</div>
@@ -151,7 +147,7 @@ def metrics(bundle, i):
     <div><small>改善供体</small><strong>{r.wins} <em>/ {r.n} 人</em></strong></div></div>
     <div class="values"><div><span>参照</span>{refs[i]}<b>{r.reference:.6f}</b></div>
     <div><span>比较</span>{methods[i]}<b>{r.model:.6f}</b></div></div>
-    <p class="explain">{'演示数据由程序生成，请切换按钮比较示例。' if bundle.synthetic else notes[i]}</p>
+    <p class="explain">{notes[i]}</p>
     <details><summary>查看供体差值及计算口径</summary>
     <p>逐人计算参照 V 减去比较方法 V，正值表示改善。平均差为 {r.mean:+.6f}，最小至最大值为 {r.worst:+.6f} 至 {r.best:+.6f}。百分比按两组平均 V 的差除以参照平均 V 计算，显示值经过四舍五入。</p></details></section>"""
 
@@ -215,8 +211,6 @@ def outcome(bundle, cat, selection):
         if sl
         else "加入受体内容的增益较小且方向不一。错配对照未能证实同细胞配对有稳定收益。"
     )
-    if bundle.synthetic:
-        desc = "合成示例，仅用于体验随机种子和模型切换，不代表实际评测结果。"
     return f"""<div class="readout" data-result="{selection}"><div class="kicker">{'三种子平均' if avg else '种子 '+selection}</div>
     <h2>{name}</h2><div class="numbers"><div><small>相对降幅</small><strong class="{'gain' if rel>=0 else 'up'}">{rel:.2f}%</strong></div><div><small>{'每次均改善'if avg else '本次改善'}</small><strong>{wins} <em>/ {n} 人</em></strong></div></div>
     <div class="values">{vals}</div><p class="explain">{desc}</p></div>"""
@@ -240,8 +234,6 @@ def evidence(bundle, cat):
         if sl
         else "恢复标记记录是否测到合格的配对受体。内容增量以已加入标记为参照，正值表示误差降低。"
     )
-    if bundle.synthetic:
-        tag = "D0 至 D90，53 个模拟案例" if sl else "D0 至 D7，6 个模拟案例"
     return f"""<section class="view {'' if sl else 'violet'}" id="{'dev' if sl else 'wang'}" hidden>
     <div class="heading"><div class="kicker">三种子　 /　 {tag}</div><h1>{title}</h1></div>
     <div class="grid">{figure(bundle,2 if sl else 3)}<section class="side"><nav class="switch seedtabs" aria-label="切换随机种子">{btn}</nav>{text}</section></div>

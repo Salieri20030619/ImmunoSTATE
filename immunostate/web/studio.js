@@ -119,10 +119,6 @@ $('#lab #brief').setAttribute('aria-label','队列说明')
 mark();agenda()
 $('#demo footer span:last-child').innerHTML='<kbd>←</kbd><kbd>→</kbd> 切换章节 <kbd>Esc</kbd> 关闭大图'
 $('#demo .scorehead b').textContent='模型误差对比'
-if($('#demo').dataset.sample==='1'){
-  $('#qa header b').append(' · 合成示例')
-  document.querySelectorAll('.heading h1').forEach(el=>el.textContent='合成示例 · '+el.textContent)
-}
 document.body.dataset.appearance='studio86'
 window.dispatchEvent(new Event('resize'))
 })()
