@@ -1,10 +1,31 @@
 # ImmunoSTATE
 
+ImmunoSTATE 从接种前 B 细胞的 RNA 和可用的 BCR 特征预测随访时的细胞状态分布。Sound Life 预测第 90 天，Wang 预测第 7 天。
+
+**[模型前向与多模态门控](core/model.py) · [训练循环](core/train.py) · [D0 推理](core/predict.py) · [复现指南](core/README.md)**
+
+## 核心算法
+
+| 想查看的内容 | 源码 |
+| --- | --- |
+| 从计数矩阵到模型输入 | [RNA 与 BCR 对齐](core/prepare.py) · [分组](core/splits.py) · [归一化](core/data.py) · [供体等权 PCA 与群体参考收缩](core/preprocess.py) |
+| 相比官方 STATE 的改造 | [官方 ST 对照](core/official.py) · [ImmunoSTATE 编码、受体门控及残差预测](core/model.py) |
+| 预测和真实随访如何比较 | [分布损失](core/loss.py) · [强岭和等权融合](core/baselines.py) · [逐人评分](core/evaluate.py) |
+
+使用 Python 3.12 独立环境，在仓库根目录运行两条路线的 CPU 测试。测试使用人工输入完成训练、保存、加载、预测和评分。
+
+```sh
+python -m pip install -r core/requirements.txt
+python -m core.test_pipeline
+```
+
+## 交互演示
+
 从接种前的 B 细胞分布出发，查看模型预测，再与同一供体的真实随访对照。Shiny for Python 与独立 HTML 默认载入**同一批真实预计算结果**。打开回放无需下载原始数据、模型权重或使用 GPU。
 
 ![Wang 供体 W06 的起点、预测、真实随访与三种子查询](docs/replay.png)
 
-## 开始体验
+### 启动方式
 
 在仓库根目录执行以下命令。建议使用 Python 3.12。
 
@@ -55,7 +76,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory _site
 
 打开 [本地静态预览](http://127.0.0.1:8080/)。站点仅含 `_site/index.html`，完全独立于 Shiny 服务。为避免混入旧文件，构建器只写入新的或空的目录。发布工作流须手动触发，详见 [Pages 部署说明](docs/pages.md)。
 
-## 源码与测试
+## 演示源码与测试
 
 | 位置 | 职责 |
 | --- | --- |
@@ -69,10 +90,10 @@ python -m http.server 8080 --bind 127.0.0.1 --directory _site
 python -m unittest discover -s tests -v
 ```
 
-默认入口只读仓库内的真实结果，缺失或损坏时会报错。合成输入仅供测试，不参与正常展示。仓库不包含原始研究数据、训练流水线、GPU 服务、模型权重或访问凭据。
+默认入口只读仓库内的真实结果，缺失或损坏时会报错。合成输入仅供测试，不参与正常展示。仓库不包含原始研究数据、私有推理服务配置、模型权重或访问凭据。
 
 ## 许可范围
 
-本项目自有的应用源码、界面模板与样式、测试和构建脚本使用 [MIT 许可证](LICENSE)。分发代码时请保留版权和许可声明。
+本项目自有的模型与应用源码、界面模板与样式、测试和构建脚本使用 [MIT 许可证](LICENSE)。分发代码时请保留版权和许可声明。
 
 `immunostate/replay/` 内的真实回放数据、汇总、研究图件，以及架构图和截图均单独管理。单文件 HTML 同时包含代码和数据，代码许可不自动扩展到内嵌数据或第三方材料。详见 [DATA_SOURCES.md](DATA_SOURCES.md)。
