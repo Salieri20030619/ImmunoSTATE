@@ -1,4 +1,4 @@
-arc-state==0.11.3
+arc-state @ https://codeload.github.com/ArcInstitute/state/zip/9bbfe78a434a55205e4de834e1ea99f85f7a3add
 torch==2.7.1
 transformers==4.52.3
 numpy==2.4.2
@@ -9,3 +9,5 @@ peft==0.17.1
 cell-load==0.10.4
 cell-eval==0.8.2
 pandas==2.3.3
+h5py==3.16.0
+threadpoolctl>=3.6,<4

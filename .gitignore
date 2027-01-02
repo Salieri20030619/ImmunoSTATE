@@ -86,3 +86,11 @@ _site/
 !immunostate/replay/summary.json
 !immunostate/replay/evidence.json
 !immunostate/replay/wang_seeds.json
+
+# Local reproduction environments and private output folders
+.qc-env/
+*-work/
+*-raw/
+*.part
+.Rhistory
+.RData

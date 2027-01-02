@@ -2,13 +2,24 @@
 
 ImmunoSTATE 从接种前 B 细胞的 RNA 和可用的 BCR 特征预测随访时的细胞状态分布。Sound Life 预测第 90 天，Wang 预测第 7 天。
 
-**[模型前向与多模态门控](core/model.py) · [训练循环](core/train.py) · [D0 推理](core/predict.py) · [复现指南](core/README.md)**
+**[模型前向与多模态门控](core/model.py) · [训练循环](core/train.py) · [D0 推理](core/predict.py) · [从 GEO 复现主实验](pipeline/README.md) · [模型接口](core/README.md)**
+
+## 从公开数据重跑
+
+[安装与复现指南](pipeline/README.md) 从 GEO 下载整数计数和 BCR 注释，在本地完成双细胞检测、B 细胞筛选、供体分组、模型训练及预测。汇总步骤会把新计算的误差降幅和改善人数与发布结果核对。首次运行建议先用规模较小的 Wang 队列。
+
+安装 Python 和 R 依赖后，在仓库根目录执行以下命令。数据和模型保存在仓库之外。
+
+```bash
+python -m pipeline.reproduce wang ../study --workers 4 --controls
+python -m pipeline.reproduce sound ../study --workers 4
+```
 
 ## 核心算法
 
 | 想查看的内容 | 源码 |
 | --- | --- |
-| 从计数矩阵到模型输入 | [RNA 与 BCR 对齐](core/prepare.py) · [分组](core/splits.py) · [归一化](core/data.py) · [供体等权 PCA 与群体参考收缩](core/preprocess.py) |
+| 从计数矩阵到模型输入 | [RNA 与 BCR 对齐](core/prepare.py) · [研究分组](pipeline/geo.py) · [质控](pipeline/preprocess.py) · [归一化](core/data.py) · [供体等权 PCA 与群体参考收缩](core/preprocess.py) |
 | 相比官方 STATE 的改造 | [官方 ST 对照](core/official.py) · [ImmunoSTATE 编码、受体门控及残差预测](core/model.py) |
 | 预测和真实随访如何比较 | [分布损失](core/loss.py) · [强岭和等权融合](core/baselines.py) · [逐人评分](core/evaluate.py) |
 
@@ -17,6 +28,7 @@ ImmunoSTATE 从接种前 B 细胞的 RNA 和可用的 BCR 特征预测随访时�
 ```sh
 python -m pip install -r core/requirements.txt
 python -m core.test_pipeline
+python -m pipeline.test_reproduction
 ```
 
 ## 交互演示

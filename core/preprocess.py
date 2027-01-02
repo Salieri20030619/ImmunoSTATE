@@ -27,17 +27,18 @@ def median_distance(points, device, block=3072):
     ranks = np.array([(count-1)//2, count//2])
     bins = np.searchsorted(hist.cumsum(0).cpu().numpy(), ranks+1)
     middle = []
-    for rank, pos in zip(ranks, bins):
+    for pos in np.unique(bins):
         lo, hi = (pos-1)*bound/len(hist), (pos+2)*bound/len(hist)
         below, selected = 0, []
         for d in chunks():
             below += int((d < lo).sum())
             selected.append(d[(d >= lo) & (d < hi)].cpu().numpy())
         values = np.concatenate(selected)
-        k = rank - below
-        if not 0 <= k < len(values):
+        indices = ranks[bins == pos] - below
+        if indices.min() < 0 or indices.max() >= len(values):
             raise ValueError("Median bracket mismatch")
-        middle.append(float(np.partition(values, k)[k]))
+        values.partition(indices)
+        middle.extend(float(values[k]) for k in indices)
     scale = sum(middle)/2
     if not np.isfinite(scale) or scale <= 0:
         raise ValueError("Degenerate D0 distribution")
@@ -49,7 +50,7 @@ def project(x, fit):
     return np.ascontiguousarray(z @ fit["loadings"], dtype="f")
 
 
-def fit_pca(xs, device, genes=2000):
+def fit_pca(xs, device, genes=2000, block=3072):
     def moment(x, power):
         return np.bincount(x.indices, weights=x.data.astype("d") ** power,
                            minlength=x.shape[1]) / x.shape[0]
@@ -72,7 +73,7 @@ def fit_pca(xs, device, genes=2000):
     fit = dict(mu=mu[hvg], sd=sd, hvg=hvg, loadings=v,
                pcsd=eigen[-50:].flip(0).sqrt().cpu().numpy())
     clouds = [project(x, fit) for x in xs]
-    fit["scale"] = median_distance(clouds, device)
+    fit["scale"] = median_distance(clouds, device, block)
     return fit, clouds
 
 

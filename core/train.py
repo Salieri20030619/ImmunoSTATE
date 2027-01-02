@@ -11,17 +11,18 @@ from .loss import energy, within
 from .model import build, forward
 
 
-def train_arm(arm, examples, targets, scale, seed, epochs, device):
+def train_arm(arm, examples, targets, scale, seed, epochs, device, augment=None):
     dim = examples[0][2].shape[1] if len(examples[0]) == 3 else 0
     net = build(arm, dim, seed).to(device).train()
     params = [p for p in net.parameters() if p.requires_grad]
     optim = torch.optim.AdamW(params, lr=3e-4, weight_decay=0.01)
     rng = np.random.default_rng(seed)
     trace = []
-    for _ in range(epochs):
+    for epoch in range(epochs):
         losses = []
         for i in rng.permutation(len(examples)):
-            inputs = [torch.as_tensor(a, device=device) for a in examples[i]]
+            row = examples[i] if augment is None else augment(examples[i], epoch, int(i))
+            inputs = [torch.as_tensor(a, device=device) for a in row]
             y, own = targets[i]
             optim.zero_grad(set_to_none=True)
             prediction = forward(net, arm, *inputs)
@@ -50,6 +51,11 @@ def tensors(obj):
 
 
 def fit(cohort, root, fold, output, seed=42, epochs=20, device="cpu", genes=2000):
+    fit_many(cohort, root, fold, [(seed, output)], epochs, device, genes)
+
+
+def fit_many(cohort, root, fold, runs, epochs, device, genes=2000, main_only=False):
+    """Share only deterministic preprocessing across seeds for one split."""
     if cohort not in ("sound", "wang") or epochs <= 0:
         raise ValueError("Invalid training configuration")
     train, test = data.split(fold)
@@ -59,7 +65,7 @@ def fit(cohort, root, fold, output, seed=42, epochs=20, device="cpu", genes=2000
         x, panel, bcr = data.sample(root, donor, 0, panel, receptor=wang)
         xs.append(x)
         receptors.append(bcr)
-    transform, clouds = pp.fit_pca(xs, device, genes)
+    transform, clouds = pp.fit_pca(xs, device, genes, block=3072 if wang else 4096)
     day = 7 if wang else 90
     targets = [pp.project(data.sample(root, k, day, panel)[0], transform) for k in train]
     floor = 1e-6 * transform["pcsd"]
@@ -77,13 +83,16 @@ def fit(cohort, root, fold, output, seed=42, epochs=20, device="cpu", genes=2000
 
     ys = [torch.as_tensor(y, dtype=torch.float64, device=device) for y in targets]
     goals = [(y, within(y)) for y in ys]
-    networks = {arm: train_arm(arm, samples, goals, transform["scale"], seed, epochs, device)
-                for arm, samples in arms.items()}
-    checkpoint = dict(version=1, cohort=cohort, day=day, seed=seed, epochs=epochs,
-                      test=test, panel=[v.tolist() for v in panel], transform=transform,
-                      context=context, linear=linear, networks=networks)
-    with output.open("xb") as f:
-        torch.save(tensors(checkpoint), f)
+    if main_only:
+        arms.pop("AO", None)
+    for seed, output in runs:
+        networks = {arm: train_arm(arm, samples, goals, transform["scale"], seed, epochs, device)
+                    for arm, samples in arms.items()}
+        checkpoint = dict(version=1, cohort=cohort, day=day, seed=seed, epochs=epochs,
+                          test=test, panel=[v.tolist() for v in panel], transform=transform,
+                          context=context, linear=linear, networks=networks)
+        with output.open("xb") as f:
+            torch.save(tensors(checkpoint), f)
 
 
 if __name__ == "__main__":
